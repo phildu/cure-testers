@@ -41,6 +41,18 @@ Web (the site in the phone's browser)
   crashes twice, or after 4 different attempts on the same blocked step.
 - Write everything under `results/<persona>/`. Nothing else.
 
+## This app (cure / Funcam)
+- Access gate: on first load the site asks for an access code. Tap the field, then run
+  `python3 scripts/web/type.py --env SITE_ACCESS_CODE` (this types the value without ever
+  showing it to you — never ask for it, never guess it, never write it in a report or screenshot caption).
+- Known environment limitation: the "take a photo" step needs a real webcam, which this
+  headless phone does not have, and its "📁 Importer une photo" fallback is a native file
+  picker that this tool cannot drive. When you reach the camera screen, take one screenshot,
+  note it as an **expected environment limitation, not a bug** (`severity: minor`, mention it
+  is about the test environment, not the product), then stop going down that path: go back and
+  explore anything else reachable without a photo (star/painter/era selection, settings, legal
+  pages, layout, language, dark mode, the access gate's own error states).
+
 ## What to check (adapt to your app)
 1. First launch and onboarding until the main screen.
 2. The persona's goal (personas.json, `goal`).
